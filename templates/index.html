@@ -1,15 +1,422 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دربي | بوابتك الجامعية</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#142c40;font:15px Tahoma,Arial,sans-serif;line-height:1.7}button,input,select,textarea{font:inherit}button{cursor:pointer}aside{position:fixed;right:0;top:0;bottom:0;width:245px;background:#102e42;color:white;padding:25px 18px;overflow:auto}.brand{display:flex;align-items:center;gap:12px;margin-bottom:30px}.logo{width:48px;height:48px;border-radius:15px;background:#22b5aa;display:grid;place-items:center;font-size:32px;font-weight:bold}.brand b{font-size:26px;line-height:1.2}.brand small{display:block;color:#a5cbd0;letter-spacing:3px;font-size:11px}.nav{display:block;width:100%;text-align:right;border:0;background:none;color:#c2d3df;padding:12px;border-radius:10px;margin:4px 0}.nav.active,.nav:hover{background:#205266;color:white}.sidefoot{margin-top:30px;font-size:12px;color:#a5cbd0}main{margin-right:245px;padding:28px 36px;max-width:1600px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}header h2{margin:0}select,input,textarea{border:1px solid #d7e2e9;background:white;border-radius:9px;padding:10px;color:#142c40;max-width:100%}.hero{background:linear-gradient(115deg,#12364b,#087e83);color:white;border-radius:22px;padding:32px;position:relative;overflow:hidden}.hero:after{content:'';position:absolute;width:240px;height:240px;border:35px solid #ffffff12;border-radius:50%;left:-55px;top:-80px;pointer-events:none}.hero h1{margin:8px 0;font-size:30px}.hero p{color:#d8efef;margin:0}.eyebrow{font-size:12px;letter-spacing:1px;color:#77dcd4}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0}.card{background:white;border:1px solid #e0e8ee;border-radius:16px;padding:20px;box-shadow:0 4px 16px #102e4205}.card h3{margin:5px 0 8px;font-size:17px}.card p{color:#647889;margin:5px 0 14px}.symbol{display:grid;place-items:center;width:40px;height:40px;background:#e5f5f3;color:#087e83;border-radius:12px;font-size:21px}.metric{font-size:28px;font-weight:bold;color:#087e83}.primary,.secondary{border:0;border-radius:9px;padding:9px 15px;background:#087e83;color:white}.secondary{background:#e6f3f3;color:#08676d}.section{display:flex;justify-content:space-between;align-items:center;margin-top:26px}.section h2{font-size:21px;margin:0}.tag{display:inline-block;padding:3px 10px;background:#edf4f7;border-radius:20px;font-size:12px;color:#476577}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #edf1f4;padding:14px 0}.item:last-child{border:0}.muted{color:#647889;font-size:13px}.demo{font-size:12px;color:#647889;margin-top:25px}dialog{border:0;border-radius:18px;padding:25px;width:min(480px,92vw);color:#142c40;box-shadow:0 20px 80px #0004}dialog::backdrop{background:#102e4280}dialog form{display:grid;gap:12px}dialog h2{margin:0}textarea{min-height:85px}#toast{position:fixed;bottom:20px;left:20px;background:#102e42;color:white;padding:12px 20px;border-radius:10px;display:none;z-index:9}@media(max-width:720px){aside{position:static;width:auto;padding:14px}.brand{margin:0 0 12px}.brand b{font-size:22px}#nav{display:flex;overflow:auto;gap:5px}.nav{white-space:nowrap;width:auto;padding:8px 12px}.sidefoot{display:none}main{margin:0;padding:16px}header{flex-wrap:wrap}.hero{padding:22px}.hero h1{font-size:24px}.grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.card{padding:14px}.item{flex-wrap:wrap}}
-[hidden]{display:none!important}</style></head><body><aside><div class="brand"><div class="logo">د</div><div><b>دربي</b><small>DARBI</small></div></div><div id="nav"></div><div class="sidefoot">بوابتك إلى رحلتك الجامعية<br>نسخة العرض التجريبية</div></aside><main><header><div><div class="muted">البوابة الجامعية الرقمية</div><h2 id="heading"></h2></div><select id="role" aria-label="الحساب التجريبي"><option value="student">حساب الطالب</option><option value="staff">الهيئة الأكاديمية</option><option value="employee">الموظفون الإداريون</option><option value="center">الأقسام والمراكز</option><option value="club">النادي الطلابي</option><option value="admin">الإدارة الجامعية</option></select></header><div id="content"></div><div class="demo">دربي © 2026 · نموذج أولي ببيانات افتراضية، غير مرتبط بأنظمة الجامعة.</div></main><dialog id="modal"><form id="form"><h2 id="modalTitle"></h2><label>العنوان<input id="entryTitle" required maxlength="100" style="width:100%"></label><label>التفاصيل<textarea id="entryDetail" required maxlength="400" style="width:100%"></textarea></label><button class="primary" type="submit">حفظ</button><button class="secondary" type="button" id="cancel">إلغاء</button></form></dialog><div id="toast" role="status"></div><script>
-const roles={student:{name:'الطالب',welcome:'رحلتك الجامعية تبدأ من هنا',desc:'خدماتك ومعلوماتك وفرصك الجامعية، في مكان واحد.',pages:['الرئيسية','الخدمات الجامعية','الجدول الدراسي','المهام','الفرص والفعاليات','الإعلانات','طلباتي']},staff:{name:'الهيئة الأكاديمية',welcome:'مساحتك الأكاديمية',desc:'نظّم مقرراتك وتكليفاتك وتواصلك مع الطلبة.',pages:['الرئيسية','المقررات','التكليفات','الساعات المكتبية','الإعلانات']},club:{name:'النادي الطلابي',welcome:'من الفكرة إلى الأثر',desc:'أدر فعاليات النادي ومبادراته ومشاركات الطلبة.',pages:['الرئيسية','إدارة الفعاليات','المشاركات','المبادرات']},admin:{name:'الإدارة الجامعية',welcome:'إدارة تجربة جامعية مترابطة',desc:'أدر الخدمات والمحتوى والطلبات من مساحة واحدة.',pages:['الرئيسية','إدارة الخدمات','إدارة الطلبات','الإعلانات','الفرص والفعاليات']}};
-roles.employee={name:'الموظفون',welcome:'مسيرتك المهنية',desc:'نظّم أعمالك وطلباتك وتطويرك المهني.',pages:['الرئيسية','أعمالي','اجتماعاتي','الخدمات الوظيفية','الفرص والفعاليات','الإعلانات','طلباتي']};
-roles.center={name:'الأقسام والمراكز',welcome:'مساحة عمل الجهة',desc:'نسّق البرامج والخدمات والطلبات.',pages:['الرئيسية','برامج القسم','إدارة الخدمات','إدارة الطلبات','الفرص والفعاليات','الإعلانات','طلباتي']};
-roles.staff.pages.push('الأبحاث','اجتماعات الهيئة','الخدمات الوظيفية','الفرص والفعاليات','طلباتي');roles.club.pages.push('الأعضاء','الخدمات الجامعية','الفرص والفعاليات','طلباتي');roles.admin.pages.push('الخطط والمشاريع','اجتماعات الإدارة','الخدمات الوظيفية','طلباتي');
-const seed={services:[['الإرشاد الأكاديمي','استفسارات الخطة الدراسية والتخصص'],['شؤون الطلبة','الأنشطة والدعم والخدمات الطلابية'],['المكتبة','المصادر التعليمية والخدمات البحثية'],['الدعم التقني','المساعدة في الأنظمة الجامعية'],['التسجيل والقبول','الاستفسارات والإجراءات الأكاديمية'],['التوجيه المهني','التدريب والاستعداد لسوق العمل']],schedule:[['أساسيات البرمجة','الأحد · 08:00 · مختبر 2'],['الرياضيات التطبيقية','الأحد · 10:00 · قاعة 104'],['قواعد البيانات','الاثنين · 09:00 · قاعة 203']],tasks:[['واجب البرمجة','التسليم: 8 ديسمبر'],['مراجعة الرياضيات','التسليم: 10 ديسمبر']],events:[['ورشة الابتكار','النادي العلمي · 8 ديسمبر'],['فرصة تدريب تقني','مركز التوجيه المهني · 15 ديسمبر'],['مبادرة تطوعية','شؤون الطلبة · 12 ديسمبر']],news:[['تحديث مواعيد التسجيل','قسم القبول والتسجيل'],['أسبوع التقدم الرقمي','المكتبة الجامعية']],requests:[],courses:[['أساسيات البرمجة','المجموعة A · مختبر 2'],['قواعد البيانات','المجموعة B · قاعة 203']],assignments:[['مشروع البرمجة','المجموعة A · التسليم 8 ديسمبر']],office:[['الأحد','12:00 – 13:00 · المكتب 204']],participants:[],initiatives:[['مختبر الأفكار','مبادرة لتطوير أفكار الطلبة']]};
-seed.events.push(['ملتقى البحث العلمي','مركز البحث · 18 ديسمبر · الهيئة الأكاديمية'],['دورة إدارة المشاريع','التطوير المهني · 20 ديسمبر · الموظفون والهيئة الأكاديمية'],['لقاء ريادة الأعمال','مركز الابتكار · 21 ديسمبر · الجميع'],['برنامج تدريب شتوي','التوجيه المهني · 22 ديسمبر · الطلبة']);
-Object.assign(seed,{employeeTasks:[['مراجعة المعاملات','الأحد · قبل 12:00','قيد الإنجاز']],employeeMeetings:[['اجتماع الفريق','الاثنين · 10:00']],hr:[['طلب إجازة','الموارد البشرية'],['شهادة وظيفية','الموارد البشرية'],['حجز قاعة اجتماع','الخدمات العامة'],['دعم تقني','تقنية المعلومات']],research:[['مشروع الطاقة المتجددة','بحث جارٍ · دعوة للتعاون']],staffMeetings:[['اجتماع لجنة المناهج','الثلاثاء · 11:00']],members:[['عضو تجريبي','فريق التنظيم']],programs:[['برنامج المهارات الرقمية','مركز التدريب']],plans:[['تطوير تجربة المستفيد','مرحلة التخطيط']],adminMeetings:[['اجتماع التنسيق الجامعي','الأحد · 09:00']]});
-let data;try{data=JSON.parse(localStorage.getItem('darbi-restored-v4'))||structuredClone(seed)}catch{data=structuredClone(seed)}for(const k in seed)if(!Array.isArray(data[k]))data[k]=structuredClone(seed[k]);let role='student',page='الرئيسية',pending=null;const $=id=>document.getElementById(id);function save(){localStorage.setItem('darbi-restored-v4',JSON.stringify(data))}function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2500)}function go(p){page=p;render()}function add(key,title,preset=''){pending=key;$('modalTitle').textContent=title;$('entryTitle').value=preset;$('entryDetail').value='';$('modal').showModal()}$('cancel').onclick=()=>$('modal').close();$('form').onsubmit=e=>{e.preventDefault();data[pending].push([$ ('entryTitle').value,$('entryDetail').value,...(pending==='requests'?['جديد',role]:pending==='events'?['',role]:[])]);save();$('modal').close();render();toast('تم الحفظ في النموذج التجريبي')};function card(title,desc,icon,action,label='استعراض'){return `<article class="card"><div class="symbol">${icon}</div><h3>${esc(title)}</h3><p>${esc(desc)}</p>${action?`<button class="secondary" onclick="${action}">${label}</button>`:''}</article>`}function metric(n,t){return `<div class="card"><div class="metric">${n}</div><div>${t}</div></div>`}function list(key,action){return `<div class="card">${data[key].length?data[key].map((x,i)=>({x,i})).filter(({x})=>key!=='requests'||page==='إدارة الطلبات'||x[3]===role).map(({x,i})=>`<div class="item"><div><b>${esc(x[0])}</b><div class="muted">${esc(x[1])}</div>${x[2]?`<span class="tag">${esc(x[2])}</span>`:''}</div>${action?`<button class="secondary" onclick="act('${key}',${i})">${action}</button>`:''}</div>`).join(''):'<p>لا توجد سجلات حتى الآن.</p>'}</div>`}function act(key,i){let x=data[key][i];if(key==='services'||key==='hr'){add('requests','طلب خدمة',x[0]);return}if(key==='events'){if(data.participants.some(p=>p[0]===x[0]&&p[1]===roles[role].name))return toast('سبق تسجيل اهتمامك');data.participants.push([x[0],roles[role].name,'مسجل']);toast('تم تسجيل الاهتمام تجريبياً')}else if((key==='tasks'||key==='employeeTasks')){x[2]=x[2]==='مكتمل'?'قيد الإنجاز':'مكتمل'}else if(key==='requests'){x[2]='تمت المراجعة'}else{data[key].splice(i,1)}save();render()}
-const configs={'الخدمات الجامعية':['services','طلب خدمة',null],'الجدول الدراسي':['schedule',null,null],'المهام':['tasks','تغيير الحالة','إضافة مهمة'],'الفرص والفعاليات':['events',null,null],'الإعلانات':['news',null,null],'طلباتي':['requests',null,null],'المقررات':['courses',null,'إضافة مقرر'],'التكليفات':['assignments','حذف','إضافة تكليف'],'الساعات المكتبية':['office','حذف','إضافة موعد'],'إدارة الفعاليات':['events',null,'إنشاء فعالية'],'المشاركات':['participants',null,null],'المبادرات':['initiatives','حذف','إضافة مبادرة'],'إدارة الخدمات':['services','حذف','إضافة خدمة'],'إدارة الطلبات':['requests','مراجعة',null]};Object.assign(configs,{'أعمالي':['employeeTasks','تغيير الحالة','إضافة مهمة'],'اجتماعاتي':['employeeMeetings',null,'إضافة اجتماع'],'الخدمات الوظيفية':['hr','طلب خدمة',null],'الأبحاث':['research',null,'إضافة مشروع بحثي'],'اجتماعات الهيئة':['staffMeetings',null,'إضافة اجتماع'],'الأعضاء':['members',null,'إضافة عضو'],'برامج القسم':['programs',null,'إضافة برنامج'],'الخطط والمشاريع':['plans',null,'إضافة مشروع'],'اجتماعات الإدارة':['adminMeetings',null,'إضافة اجتماع']});
-function section(t){return `<div class="section"><h2>${t}</h2></div>`}function home(){let r=roles[role],m='',c='';if(role==='student'){m=metric(data.schedule.length,'محاضرات في الجدول')+metric(data.tasks.filter(x=>x[2]!=='مكتمل').length,'مهام متبقية')+metric(data.events.length,'فرص متاحة');c=card('دليل الخدمات','اعثر على الجهة والخدمة المناسبة لك.','⌘',"go('الخدمات الجامعية')")+card('يومك الأكاديمي','تابع محاضراتك ومواعيدك.','▦',"go('الجدول الدراسي')")+card('اكتشف الفرص','تدريب وفعاليات ومبادرات.','✦',"go('الفرص والفعاليات')")+card('متابعة الطلبات','راجع طلباتك الجامعية.','✓',"go('طلباتي')")}if(role==='staff'){m=metric(data.courses.length,'مقررات')+metric(data.assignments.length,'تكليفات')+metric(data.office.length,'ساعات مكتبية');c=card('المقررات','إدارة المجموعات الدراسية.','▤',"go('المقررات')")+card('التكليفات','إضافة تكليفات ومواعيد تسليم.','✓',"go('التكليفات')")+card('الساعات المكتبية','تنظيم مواعيد استقبال الطلبة.','◷',"go('الساعات المكتبية')")}if(role==='club'){m=metric(data.events.length,'فعاليات في الدليل')+metric(data.participants.length,'تسجيلات اهتمام')+metric(data.initiatives.length,'مبادرات');c=card('الفعاليات','نشر وإدارة الفعاليات التجريبية.','✦',"go('إدارة الفعاليات')")+card('المشاركات','متابعة تسجيلات الاهتمام.','◎',"go('المشاركات')")+card('المبادرات','إدارة الأفكار والمبادرات.','◇',"go('المبادرات')")}if(role==='admin'){m=metric(data.services.length,'خدمات')+metric(data.requests.length,'طلبات')+metric(data.news.length,'إعلانات');c=card('الخدمات الجامعية','تحديث دليل الخدمات.','⌘',"go('إدارة الخدمات')")+card('الطلبات','متابعة طلبات الطلبة.','✓',"go('إدارة الطلبات')")+card('المحتوى الجامعي','نشر الإعلانات والمستجدات.','▤',"go('الإعلانات')")}if(role==='employee'||role==='center'){let keys=role==='employee'?['employeeTasks','employeeMeetings','hr']:['programs','services','requests'];m=keys.map((k,i)=>metric(data[k].length,(role==='employee'?['مهام العمل','الاجتماعات','الخدمات الوظيفية']:['البرامج','الخدمات','الطلبات'])[i])).join('');c=roles[role].pages.slice(1,4).map(p=>card(p,'استعراض وإدارة المحتوى','▤',`go('${p}')`)).join('')}c+=card('الفرص والفعاليات','استكشف البرامج والورش والتدريب','✦',"go('الفرص والفعاليات')");return `<div class="hero"><div class="eyebrow">DARBI / UNIVERSITY PORTAL</div><h1>${r.welcome}</h1><p>${r.desc}</p></div><div class="grid">${m}</div>${section('مساحتك الجامعية')}<div class="grid">${c}</div>${section(role==='admin'?'آخر الطلبات':role==='club'?'أحدث الفعاليات':role==='staff'?'التكليفات الحالية':'آخر المستجدات')}${list(role==='admin'?'requests':role==='club'?'events':role==='staff'?'assignments':role==='employee'?'employeeTasks':role==='center'?'programs':'news')}`}
-function opportunityView(){return `<input id="oppSearch" placeholder="ابحث عن فرصة أو فعالية" oninput="filterOpp()" style="width:100%;margin-bottom:16px"><div class="grid" id="oppGrid">${data.events.map((x,i)=>card(x[0],x[1],'✦',`act('events',${i})`,data.participants.some(p=>p[0]===x[0]&&p[1]===roles[role].name)?'تم تسجيل الاهتمام':'تسجيل الاهتمام')).join('')}</div>`}function filterOpp(){let q=$('oppSearch').value.toLowerCase();for(let c of $('oppGrid').children)c.hidden=!c.textContent.toLowerCase().includes(q)}function render(){$('heading').textContent=page;$('nav').innerHTML=roles[role].pages.map(p=>`<button class="nav ${p===page?'active':''}" onclick="go('${p}')">${p}</button>`).join('');if(page==='الرئيسية'){$('content').innerHTML=home();return}let [key,action,create]=configs[page];if(page==='الإعلانات'&&['staff','club','center','admin'].includes(role))create='نشر إعلان';if(page==='الفرص والفعاليات'){action='تسجيل الاهتمام';if(['admin','center','club'].includes(role))create='إضافة فرصة';}$('content').innerHTML=`<div class="hero"><div class="eyebrow">${roles[role].name}</div><h1>${page}</h1><p>دربي · ${roles[role].desc}</p></div><div class="section"><h2>استعراض المحتوى</h2>${create?`<button class="primary" onclick="add('${key}','${create}')">+ ${create}</button>`:''}</div><div style="margin-top:16px">${key==='events'?opportunityView():list(key,action)}</div>`}$('role').onchange=e=>{role=e.target.value;go('الرئيسية')};render();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b3442">
+  <title>دربي | بوابتك الجامعية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#0b3442; --navy-2:#124b5b; --teal:#16788a; --mint:#e9f5f4;
+      --bg:#f4f7f8; --surface:#fff; --text:#172d35; --muted:#71838a;
+      --line:#e5ecee; --gold:#dcae58; --danger:#b94b4b; --shadow:0 12px 35px rgba(15,54,66,.07);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",sans-serif}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .app-shell{min-height:100vh}
+    .topbar{height:76px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:20;box-shadow:0 5px 20px #092c3820}
+    .brand{display:flex;align-items:center;gap:12px;min-width:210px}
+    .brand-mark{width:42px;height:42px;border:1px solid #ffffff50;border-radius:14px;display:grid;place-items:center;background:#ffffff12;font-size:22px;font-weight:700}
+    .brand-name{font-size:22px;font-weight:700;letter-spacing:-.5px}
+    .brand-sub{font-size:11px;color:#c3d6db;margin-top:-3px}
+    .top-search{width:min(440px,38vw);position:relative}
+    .top-search input{width:100%;height:42px;border:1px solid #ffffff28;background:#ffffff12;border-radius:12px;color:#fff;padding:0 42px 0 14px;outline:none}
+    .top-search input::placeholder{color:#c2d4d9}
+    .search-symbol{position:absolute;right:14px;top:9px;color:#c2d4d9}
+    .top-actions{display:flex;align-items:center;gap:10px}
+    .role-select{background:#ffffff14;color:#fff;border:1px solid #ffffff35;border-radius:10px;padding:9px 12px;outline:none}
+    .role-select option{color:#172d35}
+    .icon-btn{width:40px;height:40px;border:1px solid #ffffff30;background:#ffffff12;color:#fff;border-radius:12px}
+    .profile-dot{width:38px;height:38px;border-radius:50%;background:#d6e9e8;color:var(--navy);display:grid;place-items:center;font-weight:700}
+    .layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1600px;margin:auto}
+    .sidebar{padding:26px 18px;border-left:1px solid var(--line);min-height:calc(100vh - 76px);background:#fbfcfc}
+    .side-label{font-size:11px;color:#9aa9ae;font-weight:700;padding:0 13px;margin:8px 0 10px}
+    .nav-list{display:grid;gap:5px}
+    .nav-item{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#63767d;text-align:right;padding:12px 13px;border-radius:12px;font-size:14px;width:100%;transition:.2s}
+    .nav-item:hover{background:#edf4f4;color:var(--navy)}
+    .nav-item.active{background:#e6f2f2;color:var(--navy);font-weight:700}
+    .nav-ico{width:22px;text-align:center;font-size:17px}
+    .side-note{margin-top:30px;background:var(--navy);color:white;padding:17px;border-radius:16px}
+    .side-note strong{font-size:14px}
+    .side-note p{font-size:12px;color:#c3d8dc;line-height:1.8;margin:7px 0 0}
+    main{padding:30px 34px 60px;min-width:0}
+    .page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:22px}
+    .eyebrow{color:var(--teal);font-size:12px;font-weight:700;margin-bottom:5px}
+    h1{font-size:27px;margin:0;color:var(--navy);letter-spacing:-.5px}
+    .page-desc{color:var(--muted);font-size:13px;margin:6px 0 0}
+    .today-date{color:var(--muted);font-size:12px;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:11px;white-space:nowrap}
+    .hero{background:linear-gradient(115deg,#0b3442 0%,#14596a 70%,#1c7180 100%);color:white;border-radius:22px;padding:30px 32px;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:22px}
+    .hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff20;border-radius:50%;left:-65px;top:-130px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}
+    .hero-content{position:relative;z-index:1;max-width:680px}
+    .hero-kicker{font-size:12px;color:#b8d9dc;margin-bottom:8px}
+    .hero h2{font-size:27px;margin:0 0 8px;line-height:1.5}
+    .hero p{color:#d1e3e5;font-size:14px;line-height:1.9;margin:0;max-width:610px}
+    .hero-search{margin-top:20px;display:flex;gap:8px;max-width:570px}
+    .hero-search input{flex:1;min-width:0;border:0;border-radius:11px;padding:13px 15px;outline:none}
+    .hero-search button{border:0;background:#e7bd70;color:#273b3e;font-weight:700;border-radius:11px;padding:0 20px}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;align-items:center;gap:13px}
+    .stat-icon{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:19px}
+    .stat-value{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+    .stat-label{font-size:11px;color:var(--muted);margin-top:4px}
+    .section{margin-top:24px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;gap:12px}
+    .section-head h2{font-size:17px;margin:0;color:var(--navy)}
+    .section-head small{color:var(--muted);font-size:11px}
+    .text-link{border:0;background:transparent;color:var(--teal);font-size:12px;font-weight:700}
+    .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+    .quick-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;text-align:right;min-height:122px;transition:.2s;cursor:pointer}
+    .quick-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c7dede}
+    .quick-icon{width:39px;height:39px;border-radius:12px;background:#edf5f4;display:grid;place-items:center;font-size:19px;margin-bottom:10px}
+    .quick-card strong{display:block;color:var(--navy);font-size:14px}
+    .quick-card span{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+    .content-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:16px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px;min-width:0}
+    .panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .panel-title h3{font-size:15px;margin:0;color:var(--navy)}
+    .panel-title span{font-size:11px;color:var(--muted)}
+    .list{display:grid;gap:10px}
+    .list-item{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid #eef2f3}
+    .list-item:last-child{border-bottom:0;padding-bottom:0}
+    .item-icon{width:37px;height:37px;flex:0 0 37px;background:#f0f6f6;border-radius:11px;display:grid;place-items:center}
+    .item-main{min-width:0;flex:1}
+    .item-main strong{font-size:13px;display:block;color:#29434b;line-height:1.6}
+    .item-main small{font-size:11px;color:var(--muted);display:block;margin-top:3px;line-height:1.6}
+    .tag{display:inline-block;background:#edf5f4;color:#39717a;border-radius:20px;padding:4px 8px;font-size:10px;margin-top:5px}
+    .empty{padding:24px;text-align:center;color:#8b9ba0;font-size:13px;background:#f8fafb;border-radius:12px}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .filter{border:1px solid var(--line);background:#fff;color:#6c7d83;padding:8px 13px;border-radius:22px;font-size:12px}
+    .filter.active{background:var(--navy);border-color:var(--navy);color:#fff}
+    .cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .opportunity{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;flex-direction:column;min-height:175px}
+    .opp-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .opp-kind{font-size:10px;color:var(--teal);background:#edf6f5;border-radius:20px;padding:5px 9px}
+    .save-btn{border:0;background:transparent;color:#8b9ba0;font-size:18px}
+    .opportunity h3{font-size:14px;color:var(--navy);line-height:1.7;margin:12px 0 5px}
+    .opportunity p{font-size:11px;color:var(--muted);margin:0 0 12px}
+    .opp-meta{font-size:11px;color:#75868b;margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+    .primary-btn,.secondary-btn,.danger-btn{border:0;border-radius:10px;padding:10px 15px;font-weight:600;font-size:12px}
+    .primary-btn{background:var(--navy);color:#fff}
+    .secondary-btn{background:#eaf3f3;color:var(--navy)}
+    .danger-btn{background:#fff0f0;color:var(--danger)}
+    .small-btn{padding:7px 10px;font-size:11px}
+    .data-note{font-size:11px;color:#8b999e;background:#f7f9fa;border:1px dashed #dce5e7;padding:10px 12px;border-radius:10px;margin:12px 0}
+    .table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:15px}
+    table{width:100%;border-collapse:collapse;min-width:520px}
+    th,td{text-align:right;padding:13px 15px;border-bottom:1px solid var(--line);font-size:12px}
+    th{color:#829197;background:#f8fafb;font-weight:600}
+    td{color:#314951}
+    .task-row{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}
+    .task-row:last-child{border:0}
+    .task-row input{accent-color:var(--teal);width:17px;height:17px}
+    .task-copy{flex:1;min-width:0}
+    .task-copy strong{display:block;font-size:13px}
+    .task-copy small{font-size:11px;color:var(--muted)}
+    .done{text-decoration:line-through;color:#9aa7ab!important}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .field{display:grid;gap:6px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:11px;color:#687c82}
+    .field input,.field select,.field textarea{border:1px solid #dfe8ea;border-radius:10px;padding:11px 12px;outline:none;background:#fff;color:var(--text);width:100%}
+    .field textarea{min-height:90px;resize:vertical}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#76aeb4;box-shadow:0 0 0 3px #e8f3f3}
+    .modal-backdrop{position:fixed;inset:0;background:#071e25a8;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+    .modal-backdrop.open{display:flex}
+    .modal{background:#fff;border-radius:19px;width:min(560px,100%);max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 70px #0003}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+    .modal-head h3{margin:0;color:var(--navy);font-size:17px}
+    .close{border:0;background:#f0f4f5;border-radius:9px;width:34px;height:34px;font-size:18px;color:#63777d}
+    .modal-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:17px}
+    .toast{position:fixed;bottom:24px;left:24px;background:#123f4c;color:white;padding:12px 17px;border-radius:11px;box-shadow:var(--shadow);z-index:80;font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .mobile-nav{display:none}
+    @media(max-width:1050px){.layout{grid-template-columns:215px minmax(0,1fr)}main{padding:25px 22px}.stats-grid{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){
+      .topbar{height:65px;padding:0 15px}.brand{min-width:0}.brand-mark{width:37px;height:37px}.brand-name{font-size:19px}.brand-sub{display:none}.top-search{display:none}.role-select{max-width:125px;font-size:11px;padding:8px}
+      .layout{display:block}.sidebar{display:none}main{padding:20px 15px 90px}.page-head{margin-bottom:16px}h1{font-size:23px}.today-date{font-size:10px;padding:7px}
+      .hero{padding:23px 20px;border-radius:18px}.hero h2{font-size:22px}.hero p{font-size:12px}.hero-search button{padding:0 13px;font-size:12px}
+      .stats-grid{gap:9px}.stat{padding:12px;gap:9px}.stat-icon{width:36px;height:36px}.stat-value{font-size:19px}.stat-label{font-size:10px}
+      .quick-grid{gap:9px}.quick-card{padding:13px;min-height:110px}.content-grid{grid-template-columns:1fr}.cards-grid{grid-template-columns:1fr}
+      .mobile-nav{display:flex;position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);z-index:30;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+      .mobile-nav button{border:0;background:transparent;color:#849399;font-size:10px;display:grid;gap:3px;justify-items:center;min-width:54px}.mobile-nav button span:first-child{font-size:18px}.mobile-nav button.active{color:var(--teal);font-weight:700}
+    }
+    @media(max-width:420px){.stats-grid{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.page-head{display:block}.today-date{display:inline-block;margin-top:10px}}
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">د</div>
+      <div><div class="brand-name">دربي</div><div class="brand-sub">بوابتك إلى الحياة الجامعية</div></div>
+    </div>
+    <div class="top-search"><span class="search-symbol">⌕</span><input id="globalSearch" placeholder="ابحث عن خدمة، فعالية، إعلان أو فرصة..." onkeydown="if(event.key==='Enter')searchAll(this.value)"></div>
+    <div class="top-actions">
+      <select class="role-select" id="roleSelect" onchange="setRole(this.value)" aria-label="وضع العرض">
+        <option value="student">وضع الطالب</option><option value="staff">وضع عضو هيئة التدريس</option><option value="employee">وضع الموظف الإداري</option><option value="center">وضع القسم والمركز</option><option value="club">وضع النادي</option><option value="admin">وضع الإدارة</option>
+      </select>
+      <button class="icon-btn" onclick="toast('هذه نسخة تجريبية للعرض')" title="تنبيهات">♧</button>
+      <div class="profile-dot">ط</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-label">مساحة دربي</div>
+      <nav class="nav-list" id="sideNav"></nav>
+      <div class="side-note"><strong>كل ما يهمك، أقرب إليك</strong><p>دربي يجمع الخدمات والمعلومات والفرص الجامعية في نقطة وصول واحدة.</p></div>
+    </aside>
+
+    <main>
+      <div class="page-head">
+        <div><div class="eyebrow">مرحبًا بك في دربي</div><h1 id="pageTitle">مساحة الطالب</h1><p class="page-desc" id="pageDesc">نظرة واحدة تقرّب لك يومك الجامعي وكل ما تقدمه الجامعة.</p></div>
+        <div class="today-date" id="dateLabel"></div>
+      </div>
+      <div id="view"></div>
+    </main>
+  </div>
+  <nav class="mobile-nav" id="mobileNav"></nav>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal"><div class="modal-head"><h3 id="modalTitle">إضافة</h3><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayISO = () => new Date().toISOString().slice(0,10);
+const uid = () => Math.random().toString(36).slice(2,10);
+const defaultState = () => ({
+  role:'student', sched:[], tasks:[], assigned:[], doneA:{}, ann:[], opps:[], sugg:[], saved:{}, staffSched:[], staffTasks:[]
+});
+let S = defaultState(), page = 'today', filter = 'الكل', searchTerm = '';
+const NAV = {
+ student:[['today','⌂','الرئيسية'],['sched','▦','جدولي الأكاديمي'],['tasks','✓','المهام والتكليفات'],['opps','✧','الفرص والفعاليات'],['ann','▤','الإعلانات'],['services','▣','دليل الخدمات'],['directory','⌕','دليل الجامعة']],
+ staff:[['today','⌂','الرئيسية'],['sched','▦','مواعيدي'],['tasks','✓','مهامي'],['sections','▤','الشُعب والتكليفات'],['ann','▣','الإعلانات']],
+ club:[['today','⌂','الرئيسية'],['opps','✧','فعاليات النادي'],['ann','▤','إعلانات النادي']],
+ admin:[['today','⌂','الرئيسية'],['opps','✧','الفرص والفعاليات'],['ann','▤','الإعلانات'],['suggestions','◇','مقترحات الأندية'],['services','▣','دليل الخدمات']]
+};
+const TITLES = {today:'الرئيسية',sched:'الجدول والمواعيد',tasks:'المهام والتكليفات',opps:'الفرص والفعاليات',ann:'الإعلانات الجامعية',sections:'الشُعب والتكليفات',services:'دليل الخدمات الجامعية',directory:'دليل الجامعة',suggestions:'مقترحات الأندية'};
+const DESCS = {
+ today:'كل ما تحتاج إليه في يومك الجامعي، من مكان واحد.',
+ sched:'تابع جدولك ومواعيدك الأكاديمية في مساحة منظمة.',
+ tasks:'اجمع المهام والتكليفات والمواعيد المهمة في مكان واحد.',
+ opps:'اكتشف ما يحدث في الجامعة والفرص التي يمكنك المشاركة فيها.',
+ ann:'تابع المستجدات والإعلانات المنشورة من الجهات الجامعية.',
+ sections:'إدارة الشُعب ومتابعة التكليفات والمهام الأكاديمية.',
+ services:'تعرّف على الخدمات والجهات التي تساعدك خلال رحلتك الجامعية.',
+ directory:'دليل مختصر للوصول إلى الكليات والأقسام والمرافق والجهات.',
+ suggestions:'راجع مقترحات الأندية والأنشطة قبل نشرها.'
+};
+async function api(url, options={}) {
+  const r = await fetch(url,{headers:{'Content-Type':'application/json'},...options});
+  if(!r.ok) throw new Error('تعذر الاتصال بالخادم');
+  return r.json();
+}
+async function init(){
+  $('#dateLabel').textContent = new Intl.DateTimeFormat('ar-OM',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+  try { S = {...defaultState(), ...await api('/api/state')}; }
+  catch(e){ toast('تعذر تحميل البيانات؛ تعمل الواجهة بالبيانات المحلية'); seedDemo(); }
+  if(!S.opps?.length) seedOpportunities();
+  if(!S.sched?.length) seedSchedule();
+  $('#roleSelect').value = S.role || 'student';
+  render();
+}
+function seedDemo(){
+  S = defaultState(); seedSchedule();
+  S.tasks=[{id:uid(),title:'تجهيز عرض المشروع',course:'مهارات الاتصال',due:'2026-12-10',done:false},{id:uid(),title:'مراجعة متطلبات المختبر',course:'أساسيات البرمجة',due:'2026-12-12',done:false}];
+  S.ann=[{id:uid(),from:'عمادة شؤون الطلاب',course:'الكل',title:'الإعلان عن التسجيل في الأنشطة الطلابية للفصل القادم'}];
+  seedOpportunities();
+}
+function seedSchedule(){
+  S.sched=[{id:uid(),day:0,s:'08:00',e:'09:30',title:'أساسيات البرمجة',room:'مختبر الحاسب 2'},{id:uid(),day:1,s:'09:00',e:'10:30',title:'قواعد البيانات',room:'مبنى C · قاعة 210'},{id:uid(),day:2,s:'10:00',e:'11:30',title:'الرياضيات التطبيقية',room:'مبنى B · قاعة 104'}];
+}
+function seedOpportunities(){
+  S.opps=[{id:'demo1',kind:'نادي طلابي',org:'النادي العلمي',title:'ورشة أساسيات الأردوينو والأنظمة الذكية',date:'2026-12-08',place:'قاعة الأنشطة'},{id:'demo2',kind:'تدريب',org:'مركز التوجيه الوظيفي',title:'برنامج تدريبي في تطوير تطبيقات الويب',date:'2026-12-15',place:'التقديم عبر الجهة المنظمة'},{id:'demo3',kind:'فعالية',org:'عمادة شؤون الطلاب',title:'معرض المشاريع الطلابية والابتكار',date:'2026-12-17',place:'القاعة الكبرى'},{id:'demo4',kind:'مسابقة',org:'جهة جامعية',title:'تحدي الابتكار الطلابي',date:'2026-12-20',place:'سيعلن لاحقًا'}];
+}
+async function persist(){
+  try { await api('/api/state',{method:'POST',body:JSON.stringify(S)}); }
+  catch(e){ toast('لم يتم حفظ التغييرات على الخادم'); }
+}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.classList.remove('show'),2500)}
+function setRole(role){S.role=role;page='today';persist();render();toast('تم تغيير وضع العرض')}
+function go(p){page=p;searchTerm='';render();window.scrollTo({top:0,behavior:'smooth'})}
+function navMarkup(){
+  const items=NAV[S.role]||NAV.student;
+  $('#sideNav').innerHTML=items.map(([id,ico,label])=>`<button class="nav-item ${page===id?'active':''}" onclick="go('${id}')"><span class="nav-ico">${ico}</span>${label}</button>`).join('');
+  $('#mobileNav').innerHTML=items.map(([id,ico,label])=>`<button class="${page===id?'active':''}" onclick="go('${id}')"><span>${ico}</span><span>${label}</span></button>`).join('');
+}
+function header(){
+  $('#pageTitle').textContent=TITLES[page]||'مساحة دربي';
+  $('#pageDesc').textContent=DESCS[page]||'بوابة موحدة تقرّب لك خدمات الجامعة ومعلوماتها وفرصها.';
+}
+function stat(icon,value,label){return `<div class="stat"><div class="stat-icon">${icon}</div><div><div class="stat-value">${value}</div><div class="stat-label">${label}</div></div></div>`}
+function quick(icon,title,desc,target){return `<button class="quick-card" onclick="go('${target}')"><div class="quick-icon">${icon}</div><strong>${title}</strong><span>${desc}</span></button>`}
+function oppCard(o){
+  const saved=!!S.saved?.[o.id];
+  return `<article class="opportunity"><div class="opp-top"><span class="opp-kind">${esc(o.kind||'فرصة')}</span><button class="save-btn" onclick="toggleSave('${o.id}')" title="حفظ">${saved?'♥':'♡'}</button></div><h3>${esc(o.title)}</h3><p>${esc(o.org||'جهة جامعية')}</p><div class="opp-meta"><span>◷ ${esc(o.date||'لم يحدد')}</span><span>⌖ ${esc(o.place||'')}</span></div></article>`;
+}
+function annItem(a){return `<div class="list-item"><div class="item-icon">▤</div><div class="item-main"><strong>${esc(a.title)}</strong><small>${esc(a.from||'جهة جامعية')} · ${esc(a.course||'عام')}</small></div></div>`}
+function taskItem(t,kind='tasks'){
+  return `<div class="task-row"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}','${kind}',this.checked)"><div class="task-copy"><strong class="${t.done?'done':''}">${esc(t.title)}</strong><small>${esc(t.course||t.pr||'')} · الموعد: ${esc(t.due||'غير محدد')}</small></div><button class="danger-btn small-btn" onclick="deleteTask('${t.id}','${kind}')">حذف</button></div>`;
+}
+function homeView(){
+  const isStudent=S.role==='student', isStaff=S.role==='staff';
+  const tasks=isStaff?(S.staffTasks||[]):(S.tasks||[]);
+  const announcements=S.ann||[];
+  const events=(S.opps||[]).filter(x=>!x.audience||x.audience===S.role);
+  const next=events.slice(0,3);
+  return `
+    <section class="hero"><div class="hero-content"><div class="hero-kicker">منصة تجمع رحلتك الجامعية</div><h2>جامعتك، بكل ما فيها، في مكان واحد.</h2><p>من الخدمات والمعلومات إلى الإعلانات والفعاليات والفرص؛ دربي يقرّب لك ما تقدمه الجامعة، ويسهّل عليك الوصول إليه ومتابعته.</p><div class="hero-search"><input id="heroSearch" placeholder="وش تبحث عنه في الجامعة؟" onkeydown="if(event.key==='Enter')searchAll(this.value)"><button onclick="searchAll($('#heroSearch').value)">ابحث الآن</button></div></div></section>
+    <div class="stats-grid">${stat('▣',events.length,'فرص وفعاليات معروضة')}${stat('▤',announcements.length,'إعلانات جامعية')}${stat('✓',tasks.filter(x=>!x.done).length,'مهام غير مكتملة')}${stat('⌕','+','خدمات ومعلومات في مكان واحد')}</div>
+    <section class="section"><div class="section-head"><h2>ابدأ من هنا</h2><small>وصول سريع لأهم أقسام دربي</small></div><div class="quick-grid">
+      ${quick('▣','الخدمات الجامعية','ابحث عن خدمة تحتاجها','services')}
+      ${quick('⌕','دليل الجامعة','الكليات والجهات والمرافق','directory')}
+      ${quick('✧','الفرص والفعاليات','أنشطة وتدريب ومسابقات','opps')}
+      ${quick('▤','الإعلانات','آخر المستجدات الجامعية','ann')}
+    </div></section>
+    <section class="section content-grid">
+      <div class="panel"><div class="panel-title"><h3>${isStaff?'مهامي القادمة':'المهام والتكليفات'}</h3><button class="text-link" onclick="go('tasks')">عرض الكل ←</button></div>
+      ${tasks.length?tasks.slice(0,4).map(t=>taskItem(t,isStaff?'staffTasks':'tasks')).join(''):'<div class="empty">لا توجد مهام مسجلة حاليًا</div>'}</div>
+      <div class="panel"><div class="panel-title"><h3>أحدث الإعلانات</h3><button class="text-link" onclick="go('ann')">عرض الكل ←</button></div>
+      ${announcements.length?`<div class="list">${announcements.slice(0,3).map(annItem).join('')}</div>`:'<div class="empty">ستظهر الإعلانات الجامعية هنا</div>'}</div>
+    </section>
+    <section class="section"><div class="section-head"><h2>فرص تستحق انتباهك</h2><button class="text-link" onclick="go('opps')">اكتشف المزيد ←</button></div><div class="cards-grid">${next.map(oppCard).join('')}</div></section>
+    <div class="data-note">ملاحظة: هذه نسخة أولية للعرض، والمحتوى الظاهر بيانات تجريبية. ربط الخدمات والإعلانات والفرص بالمصادر الرسمية للجامعة يكون بالتنسيق معها.</div>`;
+}
+function scheduleView(){
+  const staff=S.role==='staff', arr=staff?(S.staffSched||[]):(S.sched||[]);
+  const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  return `<div class="section-head"><h2>${staff?'مواعيدي':'جدولي الأكاديمي'}</h2><button class="primary-btn" onclick="openScheduleForm()">＋ إضافة موعد</button></div>
+  <div class="table-wrap"><table><thead><tr><th>اليوم</th><th>الموعد</th><th>العنوان</th><th>المكان</th><th></th></tr></thead><tbody>${arr.length?arr.map(x=>`<tr><td>${days[x.day]||'—'}</td><td>${esc(x.s)} – ${esc(x.e)}</td><td>${esc(x.title)}</td><td>${esc(x.room)}</td><td><button class="danger-btn small-btn" onclick="deleteSchedule('${x.id}',${staff})">حذف</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">لا توجد مواعيد مضافة</td></tr>'}</tbody></table></div>
+  <div class="data-note">الجدول المعروض تجريبي، ولا يرتبط حاليًا بنظام التسجيل الأكاديمي.</div>`;
+}
+function tasksView(){
+  const staff=S.role==='staff', arr=staff?(S.staffTasks||[]):(S.tasks||[]);
+  return `<div class="section-head"><h2>${staff?'قائمة مهامي':'قائمة مهامك'}</h2><button class="primary-btn" onclick="openTaskForm()">＋ إضافة مهمة</button></div>
+  <div class="panel">${arr.length?arr.map(t=>taskItem(t,staff?'staffTasks':'tasks')).join(''):'<div class="empty">ما عندك مهام حاليًا. أضف مهمة جديدة لتنظيم يومك.</div>'}</div>`;
+}
+function oppsView(){
+  let arr=(S.opps||[]).filter(x=>!x.audience||x.audience===S.role||S.role==='admin');
+  if(filter!=='الكل')arr=arr.filter(x=>x.kind===filter);
+  if(searchTerm)arr=arr.filter(x=>(x.title+x.org+x.kind).includes(searchTerm));
+  const kinds=['الكل',...new Set((S.opps||[]).map(x=>x.kind||'فرصة'))];
+  return `<div class="toolbar">${kinds.map(k=>`<button class="filter ${filter===k?'active':''}" onclick="filterBy('${esc(k)}')">${esc(k)}</button>`).join('')}</div>
+  <div class="section-head"><h2>اكتشف ما يناسب اهتماماتك</h2>${S.role==='club'?'<button class="primary-btn" onclick="openOppForm()">＋ اقتراح فعالية</button>':''}</div>
+  ${arr.length?`<div class="cards-grid">${arr.map(oppCard).join('')}</div>`:'<div class="empty">لا توجد نتائج مطابقة حاليًا</div>'}
+  <div class="data-note">المشاركة أو التسجيل الفعلي يتم عبر الجهة المنظمة. خاصية الحفظ هنا للتجربة فقط.</div>`;
+}
+function annView(){
+  const arr=S.ann||[];
+  return `<div class="section-head"><h2>الإعلانات والمستجدات</h2>${['admin','club'].includes(S.role)?'<button class="primary-btn" onclick="openAnnForm()">＋ إضافة إعلان</button>':''}</div>
+  <div class="panel">${arr.length?`<div class="list">${arr.map((a,i)=>`${annItem(a)}${['admin','club'].includes(S.role)?`<div style="text-align:left"><button class="danger-btn small-btn" onclick="deleteAnn('${a.id}')">حذف</button></div>`:''}`).join('')}</div>`:'<div class="empty">لا توجد إعلانات منشورة حاليًا</div>'}</div>
+  <div class="data-note">في النسخة التشغيلية، تُنشر الإعلانات من الجهات المخولة وبعد اعتماد صلاحياتها.</div>`;
+}
+function sectionsView(){
+  const arr=S.assigned||[];
+  return `<div class="section-head"><h2>التكليفات الموجهة للطلبة</h2><button class="primary-btn" onclick="openAssignForm()">＋ إضافة تكليف</button></div>
+  <div class="panel">${arr.length?arr.map(a=>`<div class="list-item"><div class="item-icon">▤</div><div class="item-main"><strong>${esc(a.title)}</strong><small>${esc(a.course)} · آخر موعد: ${esc(a.due)} · ${esc(a.by||'عضو هيئة التدريس')}</small></div><button class="danger-btn small-btn" onclick="deleteAssign('${a.id}')">حذف</button></div>`).join(''):'<div class="empty">لا توجد تكليفات مضافة</div>'}</div>`;
+}
+const SERVICES=[
+ ['التسجيل والقبول','معلومات القبول والتسجيل والإجراءات الأكاديمية','▦'],
+ ['الدعم التقني','المساعدة في الحساب الجامعي والمنصات الإلكترونية','⌘'],
+ ['المكتبة ومصادر التعلم','الوصول إلى المكتبة وقواعد البيانات ومصادر التعلم','▤'],
+ ['الإرشاد الأكاديمي','التواصل مع المرشد ومعرفة خدمات الإرشاد','♧'],
+ ['التوجيه الوظيفي','التدريب والتأهيل المهني والفرص الوظيفية','↗'],
+ ['شؤون الطلبة','الأنشطة والخدمات والبرامج الطلابية','♙'],
+ ['النقل والمرافق','معلومات المرافق والخدمات داخل الحرم الجامعي','⌖'],
+ ['المنح والمساعدات','التعرّف على البرامج وآلية الاستفادة منها','◇']
+];
+function servicesView(){
+ return `<div class="quick-grid">${SERVICES.map(([t,d,i])=>`<button class="quick-card" onclick="serviceDetail('${t}')"><div class="quick-icon">${i}</div><strong>${t}</strong><span>${d}</span></button>`).join('')}</div><div class="data-note">هذا دليل تصوري للخدمات التي يمكن جمعها. تُحدّث بيانات التواصل والروابط والإجراءات بالتنسيق مع الجهات الجامعية.</div>`;
+}
+function serviceDetail(name){
+ const s=SERVICES.find(x=>x[0]===name);openModal(name,`<p style="line-height:2;color:#61747a;font-size:13px">${s?.[1]||''}</p><div class="data-note">ستُضاف تفاصيل الخدمة، شروطها، خطوات الاستفادة منها، الجهة المسؤولة ورابطها الرسمي بعد اعتماد المعلومات من الجامعة.</div><div class="modal-actions"><button class="primary-btn" onclick="closeModal()">حسنًا</button></div>`);
+}
+function directoryView(){
+ const groups=[['الكليات والأقسام','التعرّف على الكليات والتخصصات والأقسام الأكاديمية'],['المراكز والعمادات','الوصول إلى العمادات والمراكز والجهات المساندة'],['المرافق الجامعية','مواقع القاعات والمختبرات والمكتبة والمرافق'],['الأندية والمجموعات','استكشاف الأندية والمبادرات الطلابية']];
+ return `<div class="quick-grid">${groups.map(([t,d])=>`<button class="quick-card" onclick="openModal('${t}','<p style=&quot;color:#687c82;line-height:2&quot;>${d}</p><div class=&quot;data-note&quot;>تُضاف القائمة التفصيلية وبيانات التواصل والمواقع الرسمية عند توفر مصدر معتمد من الجامعة.</div>')"><div class="quick-icon">⌖</div><strong>${t}</strong><span>${d}</span></button>`).join('')}</div><div class="data-note">دليل الجامعة في هذه المرحلة هيكل تجريبي قابل للتعبئة بمعلومات الجامعة الرسمية.</div>`;
+}
+function suggestionsView(){
+ const arr=S.sugg||[];
+ return `<div class="panel">${arr.length?arr.map(x=>`<div class="list-item"><div class="item-icon">◇</div><div class="item-main"><strong>${esc(x.title)}</strong><small>${esc(x.org)} · ${esc(x.date)} · ${esc(x.place)}</small></div><button class="primary-btn small-btn" onclick="approve('${x.id}')">اعتماد</button><button class="danger-btn small-btn" onclick="reject('${x.id}')">رفض</button></div>`).join(''):'<div class="empty">لا توجد مقترحات جديدة من الأندية</div>'}</div>`;
+}
+function searchView(term){
+ const all=[...(S.opps||[]).map(x=>({type:'فرصة أو فعالية',title:x.title,sub:x.org,target:'opps'})),...(S.ann||[]).map(x=>({type:'إعلان',title:x.title,sub:x.from,target:'ann'})),...SERVICES.map(x=>({type:'خدمة جامعية',title:x[0],sub:x[1],target:'services'}))];
+ const results=all.filter(x=>(x.title+' '+x.sub).toLowerCase().includes(term.toLowerCase()));
+ return `<div class="section-head"><h2>نتائج البحث عن: ${esc(term)}</h2><button class="text-link" onclick="go('today')">العودة للرئيسية</button></div><div class="panel">${results.length?results.map(x=>`<div class="list-item"><div class="item-icon">⌕</div><div class="item-main"><strong>${esc(x.title)}</strong><small>${esc(x.type)} · ${esc(x.sub)}</small></div><button class="secondary-btn small-btn" onclick="go('${x.target}')">فتح القسم</button></div>`).join(''):'<div class="empty">ما حصلنا نتائج مطابقة. جرّب كلمة ثانية.</div>'}</div><div class="data-note">البحث يعمل على البيانات المتاحة داخل النموذج التجريبي، ويمكن توسيعه ليشمل مصادر الجامعة بعد الربط.</div>`;
+}
+function render(){
+ navMarkup();header();
+ const view=$('#view');
+ if(page==='search'){view.innerHTML=searchView(searchTerm);return}
+ const map={today:homeView,sched:scheduleView,tasks:tasksView,opps:oppsView,ann:annView,sections:sectionsView,services:servicesView,directory:directoryView,suggestions:suggestionsView};
+ view.innerHTML=(map[page]||homeView)();
+}
+function filterBy(k){filter=k;render()}
+function searchAll(v){const q=(v||'').trim();if(!q)return;searchTerm=q;page='search';render();$('#globalSearch').value=q}
+function toggleSave(id){S.saved=S.saved||{};S.saved[id]=!S.saved[id];persist();render()}
+function toggleTask(id,kind,checked){const a=S[kind]||[];const t=a.find(x=>x.id===id);if(t)t.done=checked;persist();render()}
+function deleteTask(id,kind){S[kind]=(S[kind]||[]).filter(x=>x.id!==id);persist();render()}
+function deleteSchedule(id,staff){const k=staff?'staffSched':'sched';S[k]=(S[k]||[]).filter(x=>x.id!==id);persist();render()}
+function deleteAnn(id){S.ann=(S.ann||[]).filter(x=>x.id!==id);persist();render()}
+function deleteAssign(id){S.assigned=(S.assigned||[]).filter(x=>x.id!==id);persist();render()}
+function approve(id){const x=(S.sugg||[]).find(x=>x.id===id);if(x){S.opps=S.opps||[];S.opps.unshift(x);S.sugg=S.sugg.filter(x=>x.id!==id);persist();render();toast('تم اعتماد المقترح في النموذج')}}
+function reject(id){S.sugg=(S.sugg||[]).filter(x=>x.id!==id);persist();render();toast('تم حذف المقترح من النموذج')}
+function openModal(title,body){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modalBackdrop').classList.add('open')}
+function closeModal(){$('#modalBackdrop').classList.remove('open')}
+function modalForm(title,fields,submit){
+ const body=`<form id="dataForm" onsubmit="event.preventDefault();${submit}"><div class="form-grid">${fields}</div><div class="modal-actions"><button class="primary-btn" type="submit">حفظ</button><button class="secondary-btn" type="button" onclick="closeModal()">إلغاء</button></div></form>`;
+ openModal(title,body);
+}
+function openTaskForm(){
+ const staff=S.role==='staff',kind=staff?'staffTasks':'tasks';
+ modalForm('إضافة مهمة',`<div class="field full"><label>عنوان المهمة</label><input name="title" required></div><div class="field"><label>${staff?'الأولوية':'المقرر'}</label><input name="${staff?'pr':'course'}" placeholder="${staff?'عالية':'اسم المقرر'}"></div><div class="field"><label>تاريخ الاستحقاق</label><input name="due" type="date"></div>`,`const f=new FormData($('#dataForm'));S.${kind}=S.${kind}||[];S.${kind}.push({id:uid(),title:f.get('title'),${staff?'pr':'course'}:f.get('${staff?'pr':'course'}'),due:f.get('due'),done:false});persist();closeModal();render();toast('تمت إضافة المهمة')`);
+}
+function openScheduleForm(){
+ const staff=S.role==='staff',kind=staff?'staffSched':'sched';
+ modalForm('إضافة موعد',`<div class="field"><label>اليوم</label><select name="day"><option value="0">الأحد</option><option value="1">الاثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select></div><div class="field"><label>عنوان الموعد</label><input name="title" required></div><div class="field"><label>من</label><input name="s" type="time" required></div><div class="field"><label>إلى</label><input name="e" type="time" required></div><div class="field full"><label>المكان</label><input name="room"></div>`,`const f=new FormData($('#dataForm'));S.${kind}=S.${kind}||[];S.${kind}.push({id:uid(),day:Number(f.get('day')),title:f.get('title'),s:f.get('s'),e:f.get('e'),room:f.get('room')});persist();closeModal();render()`);
+}
+function openOppForm(){
+ modalForm('اقتراح فعالية',`<div class="field full"><label>اسم الفعالية</label><input name="title" required></div><div class="field"><label>نوع الفعالية</label><select name="kind"><option>نادي طلابي</option><option>ورشة</option><option>مسابقة</option><option>فعالية</option></select></div><div class="field"><label>التاريخ</label><input name="date" type="date"></div><div class="field"><label>المكان</label><input name="place"></div><div class="field"><label>اسم النادي</label><input name="org" required></div>`,`const f=new FormData($('#dataForm'));S.sugg=S.sugg||[];S.sugg.push({id:uid(),title:f.get('title'),kind:f.get('kind'),date:f.get('date'),place:f.get('place'),org:f.get('org')});persist();closeModal();render();toast('تم إرسال المقترح للمراجعة')`);
+}
+function openAnnForm(){
+ modalForm('إضافة إعلان',`<div class="field full"><label>نص الإعلان</label><textarea name="title" required></textarea></div><div class="field"><label>الجهة</label><input name="from" required></div><div class="field"><label>الفئة المستهدفة</label><select name="course"><option>الكل</option><option>الطلبة</option><option>أعضاء هيئة التدريس</option></select></div>`,`const f=new FormData($('#dataForm'));S.ann=S.ann||[];S.ann.unshift({id:uid(),title:f.get('title'),from:f.get('from'),course:f.get('course')});persist();closeModal();render();toast('تمت إضافة الإعلان في النموذج')`);
+}
+function openAssignForm(){
+ modalForm('إضافة تكليف',`<div class="field full"><label>عنوان التكليف</label><input name="title" required></div><div class="field"><label>المقرر / الشعبة</label><input name="course"></div><div class="field"><label>آخر موعد</label><input name="due" type="date"></div><div class="field full"><label>اسم عضو هيئة التدريس</label><input name="by"></div>`,`const f=new FormData($('#dataForm'));S.assigned=S.assigned||[];S.assigned.push({id:uid(),title:f.get('title'),course:f.get('course'),due:f.get('due'),by:f.get('by')});persist();closeModal();render()`);
+}
+
+NAV.employee=[['today','⌂','مركز العمل'],['inbox','▤','المعاملات المسندة'],['work','✓','خطة العمل'],['hr','▣','الخدمات الوظيفية'],['opps','✧','التطوير المهني والفرص'],['ann','▤','التعاميم'],['directory','⌕','دليل الجامعة'],['mine','◷','طلباتي']];
+NAV.center=[['today','⌂','لوحة القسم'],['inbox','▤','طلبات المستفيدين'],['opps','✧','البرامج والفرص'],['ann','▤','الإعلانات'],['services','▣','دليل الخدمات']];
+NAV.staff.push(['research','◇','البحث العلمي'],['hr','▣','الخدمات الوظيفية'],['opps','✧','الفرص الأكاديمية'],['mine','◷','طلباتي'],['directory','⌕','دليل الجامعة']);
+NAV.student.push(['mine','◷','طلباتي']); NAV.admin.push(['inbox','▤','متابعة المعاملات']); NAV.club.push(['suggestions','◇','مقترحات الفعاليات']);
+Object.assign(TITLES,{inbox:'المعاملات والطلبات',work:'خطة العمل الإداري',hr:'الخدمات الوظيفية',mine:'متابعة طلباتي',research:'البحث والتعاون العلمي'});
+const oldHome=homeView,oldRender=render,oldService=serviceDetail,oldInit=init,oldPersist=persist;
+function ensure(){S.opps??=[];S.requests??=[];S.work??=[{id:uid(),title:'إعداد تقرير الخدمات الشهري',pr:'عالية',due:'2026-12-10',done:false}];S.research??=[{id:uid(),title:'مشروع الطاقة المتجددة',pr:'دعوة للتعاون البحثي',due:'2026-12-20',done:false}];if(!S.expanded&&S.opps.length){S.opps.push({id:'staff-demo',kind:'بحث علمي',title:'ملتقى البحث والابتكار',org:'مركز البحث العلمي',date:'2026-12-18',place:'القاعة الكبرى',audience:'staff'},{id:'employee-demo',kind:'تطوير مهني',title:'برنامج إدارة المشاريع',org:'مركز التدريب',date:'2026-12-20',place:'قاعة التدريب',audience:'employee'});S.expanded=true;}}
+init=async function(){await oldInit();ensure();render();};
+persist=async function(){try{localStorage.setItem('darbi-original-expanded',JSON.stringify(S))}catch(e){};if(location.protocol!=='file:')await oldPersist();};
+const seedOld=seedDemo;seedDemo=function(){seedOld();try{const d=JSON.parse(localStorage.getItem('darbi-original-expanded'));if(d)S={...S,...d}}catch(e){}};
+function requestForm(name,dept){modalForm(name,`<div class="field full"><label>تفاصيل الطلب</label><textarea name="detail" required></textarea></div>`,`submitRequest(${JSON.stringify(name).replace(/"/g,'&quot;')},${JSON.stringify(dept).replace(/"/g,'&quot;')})`)}
+function submitRequest(name,dept){S.requests.push({id:uid(),title:name,dept,detail:new FormData($('#dataForm')).get('detail'),owner:S.role,status:'جديد'});persist();closeModal();render();toast('تم إرسال الطلب في النموذج');}
+serviceDetail=function(name){oldService(name);$('#modalBody').insertAdjacentHTML('beforeend',`<button class="primary-btn" id="requestService">تقديم طلب للجهة</button>`);$('#requestService').onclick=()=>requestForm(name,'center');};
+function hrView(){return `<div class="quick-grid">${['طلب إجازة','شهادة وظيفية','طلب تدريب','حجز قاعة اجتماع','دعم تقني'].map((n,i)=>`<button class="quick-card" onclick="requestForm('${n}','${i<3?'employee':'center'}')"><strong>${n}</strong><span>${i<3?'الموارد البشرية':'الخدمات المساندة'}</span></button>`).join('')}</div>`;}
+function requestsView(){let a=S.requests.filter(x=>page==='mine'?x.owner===S.role:S.role==='admin'||x.dept===S.role);return `<div class="panel">${a.map(x=>`<div class="list-item"><div class="item-main"><strong>${esc(x.title)}</strong><small>${esc(x.detail)} · ${esc(x.owner)} · ${esc(x.status)}</small></div>${page==='inbox'&&x.status!=='مكتمل'?`<button class="primary-btn" onclick="advance('${x.id}')">${x.status==='جديد'?'استلام المعاملة':'إغلاق المعاملة'}</button>`:''}</div>`).join('')||'<div class="empty">لا توجد معاملات</div>'}</div>`;}
+function advance(id){const x=S.requests.find(x=>x.id===id);x.status=x.status==='جديد'?'قيد المعالجة':'مكتمل';persist();render();}
+function specialTasks(k){return `<div class="section-head"><h2>${TITLES[page]}</h2><button class="primary-btn" onclick="specialForm('${k}')">إضافة</button></div><div class="panel">${S[k].map(t=>taskItem(t,k)).join('')}</div>`;}
+function specialForm(k){modalForm(TITLES[page],'<div class="field full"><label>العنوان</label><input name="title" required></div><div class="field"><label>التفاصيل</label><input name="pr"></div><div class="field"><label>الموعد</label><input type="date" name="due"></div>',`const f=new FormData($('#dataForm'));S.${k}.push({id:uid(),title:f.get('title'),pr:f.get('pr'),due:f.get('due'),done:false});persist();closeModal();render()`)}
+function roleHome(){if(S.role==='student')return oldHome();const titles={staff:['مساحتك الأكاديمية','إدارة التدريس والبحث والتطوير الأكاديمي'],employee:['مركز العمل الإداري','تابع المعاملات وخطة العمل والخدمات الوظيفية'],center:['إدارة خدمات القسم','تابع المستفيدين والبرامج الجامعية'],club:['إدارة النادي','من المقترح إلى الفعالية المعتمدة'],admin:['لوحة الإشراف الجامعي','متابعة الخدمات والطلبات والموافقات']};let t=titles[S.role];return `<section class="hero"><div class="hero-content"><h2>${t[0]}</h2><p>${t[1]}</p></div></section><div class="stats-grid">${S.role==='staff'?stat('▤',S.assigned.length,'تكليفات منشورة')+stat('◇',S.research.length,'مشاريع بحثية'):S.role==='club'?stat('◇',S.sugg.length,'مقترحات قيد المراجعة'):stat('▤',S.requests.filter(x=>S.role==='admin'||x.dept===S.role).length,'معاملات واردة')}${stat('✧',S.opps.filter(x=>!x.audience||x.audience===S.role).length,'فرص متاحة')}</div><div class="section"><div class="quick-grid">${NAV[S.role].slice(1).map(([id,ico,label])=>quick(ico,label,'انتقل إلى '+label,id)).join('')}</div></div>`;}
+render=function(){ensure();oldRender();const v=$('#view');if(page==='today')v.innerHTML=roleHome();if(page==='hr')v.innerHTML=hrView();if(['mine','inbox'].includes(page))v.innerHTML=requestsView();if(['work','research'].includes(page))v.innerHTML=specialTasks(page);};
+
+init();
+</script>
+</body>
+</html>
