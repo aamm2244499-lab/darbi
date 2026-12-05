@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دربي: منصة تنظيم الحياة الجامعية</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#14213d;--mut:#5d6b82;--line:#d9e0ea;--pri:#2f5bea;--priInk:#fff;--mark:#ffc933;--ok:#1f9d6b;--bad:#c93b3b;--club:#7c3aed}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1624;--card:#18213a;--ink:#eaf0fb;--mut:#9aa9c4;--line:#2a3654;--pri:#7c9bff;--priInk:#0f1624;--ok:#4cc79a;--bad:#ff8080;--club:#c084fc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:100vh}
+#app{max-width:560px;margin:0 auto;padding:14px 16px 96px}
+h1{font-size:25px;line-height:1.3;margin:10px 0 2px;font-weight:700}
+h2{font-size:18px;margin:22px 0 10px;font-weight:700}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;padding:8px 4px;border-radius:10px;color:var(--mut);font-weight:500;font-size:14px}
+.seg button.on{background:var(--ink);color:var(--bg);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.t{font-weight:500}
+.m{color:var(--mut);font-size:14px}
+.time{font-weight:700;min-width:64px;font-size:15px}
+.now{border-color:var(--mark);box-shadow:inset -5px 0 0 var(--mark)}
+.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mut);margin-left:4px}
+.pill.bad{color:var(--bad);border-color:var(--bad)}
+.pill.doc{color:var(--pri);border-color:var(--pri)}
+.pill.club{color:var(--club);border-color:var(--club);font-weight:500}
+.hero{background:var(--pri);color:var(--priInk);border-radius:20px;padding:18px;margin:8px 0 6px}
+.hero .m{color:inherit;opacity:.85}
+.hero .big{font-size:22px;font-weight:700;line-height:1.35;margin:4px 0}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.btn{background:var(--pri);color:var(--priInk);padding:10px 18px;border-radius:12px;font-weight:700}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.chip{white-space:nowrap;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chk{width:26px;height:26px;border-radius:8px;border:2px solid var(--mut);flex:none;display:grid;place-items:center;font-weight:700}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.done .t{text-decoration:line-through;color:var(--mut)}
+.x{color:var(--mut);padding:4px 8px;font-size:20px}
+.save{padding:4px 12px;border-radius:99px;border:1px solid var(--pri);color:var(--pri);font-size:14px}
+.save.on{background:var(--pri);color:var(--priInk)}
+.empty{text-align:center;color:var(--mut);padding:24px 12px;border:1px dashed var(--line);border-radius:14px}
+.note{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;color:var(--mut);font-size:14px;margin-bottom:12px}
+.bar-meta{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px;font-size:13px;color:var(--mut)}
+nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:5}
+nav button{flex:1;padding:12px 4px 10px;font-size:14px;color:var(--mut)}
+nav button.on{color:var(--pri);font-weight:700;box-shadow:inset 0 3px 0 var(--pri)}
+#sh{position:fixed;inset:0;background:rgba(10,16,30,.55);display:none;align-items:flex-end;z-index:9}
+#sh.open{display:flex}
+#sh>div{background:var(--card);width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;padding:20px 16px}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<div id="sh" onclick="if(event.target===this)closeSh()"><div id="shc"></div></div>
+<script>
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+const KINDS=['نادي طلابي','فعالية','تدريب','تطوع'];
+const CLUBS=['النادي العلمي','نادي ريادة الأعمال','نادي العمل التطوعي','نادي التصوير والإعلام'];
+const COURSES=['أساسيات البرمجة','قواعد البيانات','الرياضيات التطبيقية','مهارات الاتصال الأكاديمي','إدارة المشاريع التقنية'];
+const CN={'أساسيات البرمجة':38,'قواعد البيانات':34,'الرياضيات التطبيقية':42,'مهارات الاتصال الأكاديمي':30,'إدارة المشاريع التقنية':28};
+const WHO={staff:'أ. سارة العتيبي',club:'النادي العلمي',admin:'عمادة شؤون الطلاب'};
+const TABS={
+  student:[['today','اليوم'],['sched','الجدول'],['tasks','المهام'],['opps','الفرص والأندية']],
+  staff:[['today','اليوم'],['sched','المواعيد'],['tasks','مهامي'],['sections','الشُعب'],['ann','الإعلانات']],
+  club:[['opps','فعاليات الأندية'],['ann','إعلانات النادي']],
+  admin:[['opps','الفرص والأندية'],['ann','الإعلانات']]
+};
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+let S=null;
+let syncStatus='جاري التحميل...';
+let tab='today',filter='الكل';
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mins=t=>{const[a,b]=t.split(':');return +a*60+ +b};
+const fd=d=>d?new Date(d+'T00:00:00').toLocaleDateString('ar',{day:'numeric',month:'long'}):'';
+const td=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+const fmt=t=>{let[h,m]=t.split(':').map(Number);const p=h<12?'ص':'م';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+p};
+const byT=(a,b)=>mins(a.s)-mins(b.s);
+const byD=(a,b)=>(a.due||'9').localeCompare(b.due||'9');
+const allT=()=>[...S.tasks.map(t=>({...t,src:'me'})),...S.assigned.map(a=>({id:a.id,title:a.title,course:a.course,due:a.due,by:a.by,done:!!S.doneA[a.id],src:'doc'}))];
+
+async function persist(){
+  syncStatus='جاري الحفظ...';
+  renderMeta();
+  try{
+    const res=await fetch('/api/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(S)});
+    syncStatus=res.ok?'جاهز للعرض · محفوظ':'تعذّر الحفظ';
+  }catch(e){
+    syncStatus='تعذّر الاتصال بالخادم';
+  }
+  renderMeta();
+}
+
+async function resetData(){
+  syncStatus='جاري استعادة بيانات العرض...';
+  renderMeta();
+  const res=await fetch('/api/reset',{method:'POST'});
+  if(res.ok){
+    S=await res.json();
+    tab=TABS[S.role][0][0];
+    syncStatus='تمت استعادة بيانات العرض';
+    render();
+  }
+}
+
+function renderMeta(){
+  const el=document.getElementById('meta');
+  if(el)el.textContent=syncStatus;
+}
+
+function classCard(c,now){return `<div class="card row ${now?'now':''}"><div class="time">${fmt(c.s)}</div><div class="grow"><div class="t">${esc(c.title)}</div><div class="m">${esc(c.room||'')} · حتى ${fmt(c.e)}</div></div></div>`}
+function taskCard(t){const od=!t.done&&t.due&&t.due<td();return `<div class="card row ${t.done?'done':''}"><button class="chk ${t.done?'on':''}" aria-label="تبديل الإنجاز" onclick="toggleTask('${t.id}')">${t.done?'✓':''}</button><div class="grow"><div class="t">${esc(t.title)}</div><div class="m">${esc(t.course||'')}${t.due?' · '+fd(t.due):''} ${t.src==='doc'?`<span class="pill doc">من ${esc(t.by)}</span>`:''} ${t.pr==='عالية'?'<span class="pill bad">أولوية عالية</span>':''} ${od?'<span class="pill bad">متأخرة</span>':''}</div></div>${t.src==='me'?`<button class="x" aria-label="حذف" onclick="delTask('${t.id}')">×</button>`:''}</div>`}
+function annCard(a,del){const isClub=CLUBS.includes(a.from);return `<div class="card row"><div class="grow"><span class="pill">${esc(a.course==='الكل'?'للجميع':a.course)}</span>${isClub?`<span class="pill club">${esc(a.from)}</span>`:''}<div class="t" style="margin-top:6px">${esc(a.title)}</div><div class="m">${esc(a.from)}</div></div>${del&&a.from===WHO[S.role]?`<button class="x" aria-label="حذف" onclick="delAnn('${a.id}')">×</button>`:''}</div>`}
+function oppCard(o){
+  const on=S.saved[o.id],ad=S.role==='admin',isClub=o.kind==='نادي طلابي';
+  return `<div class="card"><div class="row"><div class="grow"><span class="pill ${isClub?'club':''}">${esc(o.kind)}</span>${o.org?`<span class="pill">${esc(o.org)}</span>`:''}<div class="t" style="margin-top:6px">${esc(o.title)}</div><div class="m">${fd(o.date)} · ${esc(o.place)}</div></div>${ad?`<button class="x" aria-label="حذف" onclick="delOpp('${o.id}')">×</button>`:`<button class="save ${on?'on':''}" onclick="toggleSave('${o.id}')">${on?'مسجّل':'مهتم'}</button>`}</div></div>`;
+}
+
+const V={
+today(){
+ const n=new Date(),d=n.getDay(),we=d>4,di=we?0:d,cur=n.getHours()*60+n.getMinutes();
+ const st=S.role==='staff',list=(st?S.staffSched:S.sched).filter(c=>c.day===di).sort(byT),next=!we&&list.find(c=>mins(c.e)>cur);
+ const open=(st?S.staffTasks.map(t=>({...t,src:'me'})):allT()).filter(t=>!t.done).sort(byD);
+ let h=`<h1>${st?(we?'مواعيد الأسبوع القادم':'يومك الأكاديمي'):(we?'محاضرات الأسبوع القادم':'يومك الجامعي')}</h1><p class="sub">${DAYS[di]} · ${open.length} مهام مفتوحة</p>`;
+ h+=`<div class="hero"><div class="m">${next?(mins(next.s)<=cur?'الآن':(st?'الموعد القادم':'المحاضرة القادمة')):(st?'لا مواعيد متبقية':'لا محاضرات متبقية')}</div><div class="big">${next?esc(next.title):'لا توجد محاضرات حالياً، وقت مناسب للمهام'}</div>${next?`<div class="m">${fmt(next.s)} · ${esc(next.room||'')}</div>`:''}</div>`;
+ if(S.ann.length)h+=`<h2>آخر الإعلانات</h2>`+S.ann.slice(-2).reverse().map(a=>annCard(a)).join('');
+ h+=`<h2>${st?'مواعيد':'محاضرات'} ${DAYS[di]}</h2>`+(list.length?list.map(c=>classCard(c,next&&c.id===next.id&&mins(c.s)<=cur)).join(''):`<div class="empty">${st?'لا مواعيد':'لا محاضرات'} في هذا اليوم</div>`);
+ h+=`<h2>أقرب المهام</h2>`+(open.length?open.slice(0,3).map(taskCard).join(''):`<div class="empty">أنجزت كل مهامك</div>`);
+ return h},
+sched(){
+ let h=`<div class="top"><div><h1>${S.role==='staff'?'الجدول الأسبوعي':'الجدول الدراسي'}</h1><p class="sub">من الأحد إلى الخميس</p></div><button class="btn" onclick="addClass()">إضافة</button></div>`;
+ DAYS.forEach((n,i)=>{const l=(S.role==='staff'?S.staffSched:S.sched).filter(c=>c.day===i).sort(byT);h+=`<h2>${n}</h2>`+(l.length?l.map(c=>`<div class="card row"><div class="time">${fmt(c.s)}</div><div class="grow"><div class="t">${esc(c.title)}</div><div class="m">${esc(c.room||'')} · حتى ${fmt(c.e)}</div></div><button class="x" aria-label="حذف" onclick="delClass('${c.id}')">×</button></div>`).join(''):`<div class="empty">${S.role==='staff'?'لا مواعيد':'لا محاضرات'}</div>`)});
+ return h},
+tasks(){
+ const st=S.role==='staff',l=(st?S.staffTasks.map(t=>({...t,src:'me'})):allT()).sort((a,b)=>a.done-b.done||byD(a,b));
+ return `<div class="top"><div><h1>${st?'مهامي':'المهام والتكليفات'}</h1><p class="sub">${l.filter(t=>!t.done).length} مفتوحة من ${l.length}</p></div><button class="btn" onclick="addTask()">مهمة جديدة</button></div>${st?'':'<div class="note">التكليفات التي يرسلها دكتور المادة تظهر هنا تلقائياً باسمه.</div>'}`+(l.length?l.map(taskCard).join(''):`<div class="empty">لا مهام بعد</div>`)},
+opps(){
+ const ad=S.role==='admin',cl=S.role==='club',fs=['الكل','نادي طلابي','المسجّلة','فعالية','تدريب','تطوع'];
+ const l=S.opps.filter(o=>ad||cl||filter==='الكل'||(filter==='المسجّلة'?S.saved[o.id]:o.kind===filter)).sort((a,b)=>a.date.localeCompare(b.date));
+ let h=`<div class="top"><div><h1>${cl?'بوابة الأندية الطلابية':'الفرص وأنشطة الأندية'}</h1><p class="sub">${ad?'اعتماد ونشر فعاليات الأندية والعمادة':cl?'انشر ورش وفعاليات ناديك للطلبة':'ورش الأندية، التدريب، والفعاليات الجامعية'}</p></div><button class="btn" onclick="addOpp(${ad?0:1})">${ad?'نشر فرصة':cl?'نشر فعالية نادي':'اقتراح فعالية'}</button></div>`;
+ if(!ad&&!cl)h+=`<div class="chips">${fs.map(f=>`<button class="chip ${f===filter?'on':''}" onclick="setFilter('${f}')">${f}</button>`).join('')}</div>`;
+ if(cl)h+=`<div class="note">بصفتك ممثل <b>${WHO.club}</b>، أي فعالية ترفعها تُرسل للاعتماد وتظهر للطلبة باسم النادي.</div>`;
+ if(ad&&S.sugg.length)h+=`<h2>طلبات الأندية والطلاب بانتظار الاعتماد</h2>`+S.sugg.map(g=>`<div class="card"><span class="pill club">${esc(g.kind)}</span>${g.org?`<span class="pill">${esc(g.org)}</span>`:''}<div class="t" style="margin-top:6px">${esc(g.title)}</div><div class="m">${fd(g.date)} · ${esc(g.place)}</div><div class="row" style="margin-top:10px"><button class="btn grow" onclick="approve('${g.id}')">اعتماد ونشر</button><button class="btn ghost" onclick="reject('${g.id}')">رفض</button></div></div>`).join('')+`<h2>المنشورة حالياً</h2>`;
+ return h+(l.length?l.map(oppCard).join(''):`<div class="empty">لا نتائج مطابقة</div>`)},
+sections(){
+ let h=`<div class="top"><div><h1>الشُعب الدراسية</h1><p class="sub">${WHO.staff} · عضو هيئة التدريس</p></div><button class="btn" onclick="addAssign()">إرسال تكليف</button></div><div class="note">أي تكليف ترسله لشعبة يظهر فوراً في قائمة مهام طلاب تلك المادة.</div>`;
+ COURSES.forEach(c=>{const l=S.assigned.filter(a=>a.course===c).sort(byD);h+=`<div class="card"><div class="t">${c}</div><div class="m">${CN[c]} طالباً مسجلاً</div>${l.map(a=>`<div class="row" style="margin-top:8px"><div class="grow m">${esc(a.title)} · ${fd(a.due)}</div><button class="x" aria-label="حذف" onclick="delAssign('${a.id}')">×</button></div>`).join('')||'<div class="m" style="margin-top:6px">لا تكليفات مضافة</div>'}</div>`});
+ return h},
+ann(){
+ const can=S.role!=='student';
+ return `<div class="top"><div><h1>الإعلانات</h1><p class="sub">${can?'تصل إلى الطلاب في الصفحة الرئيسية':'تحديثات الدكاترة والأندية والعمادة'}</p></div>${can?'<button class="btn" onclick="addAnn()">إعلان جديد</button>':''}</div>`+(S.ann.length?[...S.ann].reverse().map(a=>annCard(a,true)).join(''):`<div class="empty">لا إعلانات</div>`)}
+};
+
+function render(){
+ if(!S){document.getElementById('app').innerHTML=`<div class="empty">${syncStatus}</div>`;return}
+ const r=S.role,tb=TABS[r];if(!tb.some(t=>t[0]===tab))tab=tb[0][0];
+ const roles=[['student','طالب'],['staff','دكتور'],['club','نادي طلابي'],['admin','إدارة']];
+ document.getElementById('app').innerHTML=`<div class="seg">${roles.map(([k,n])=>`<button class="${k===r?'on':''}" onclick="setRole('${k}')">${n}</button>`).join('')}</div><div class="bar-meta"><span id="meta">${syncStatus}</span><button class="btn ghost sm" onclick="resetData()">إعادة ضبط العرض</button></div>`+V[tab]();
+ document.getElementById('nav').innerHTML=tb.map(([k,n])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${n}</button>`).join('');
+}
+const go=k=>{tab=k;render();window.scrollTo(0,0)};
+const setRole=r=>{S.role=r;tab=TABS[r][0][0];persist();render();window.scrollTo(0,0)};
+const setFilter=f=>{filter=f;render()};
+const toggleTask=id=>{const t=S.tasks.find(x=>x.id===id)||S.staffTasks.find(x=>x.id===id);if(t)t.done=!t.done;else S.doneA[id]=!S.doneA[id];persist();render()};
+const delTask=id=>{S.tasks=S.tasks.filter(x=>x.id!==id);S.staffTasks=S.staffTasks.filter(x=>x.id!==id);persist();render()};
+const delClass=id=>{S.sched=S.sched.filter(x=>x.id!==id);S.staffSched=S.staffSched.filter(x=>x.id!==id);persist();render()};
+const toggleSave=id=>{S.saved[id]=!S.saved[id];persist();render()};
+const delOpp=id=>{S.opps=S.opps.filter(x=>x.id!==id);persist();render()};
+const delAssign=id=>{S.assigned=S.assigned.filter(x=>x.id!==id);persist();render()};
+const delAnn=id=>{S.ann=S.ann.filter(x=>x.id!==id);persist();render()};
+const approve=id=>{const g=S.sugg.find(x=>x.id===id);if(g)S.opps.push({...g});S.sugg=S.sugg.filter(x=>x.id!==id);persist();render()};
+const reject=id=>{S.sugg=S.sugg.filter(x=>x.id!==id);persist();render()};
+function openSh(h){document.getElementById('shc').innerHTML=h;document.getElementById('sh').classList.add('open')}
+function closeSh(){document.getElementById('sh').classList.remove('open')}
+const v=id=>document.getElementById(id).value.trim();
+const btns=(f,l)=>`<div class="row" style="margin-top:16px"><button class="btn grow" onclick="${f}">${l}</button><button class="btn ghost" onclick="closeSh()">إلغاء</button></div>`;
+const opt=a=>a.map(x=>`<option>${x}</option>`).join('');
+
+function addClass(){openSh(`<h2 style="margin-top:0">${S.role==='staff'?'موعد جديد':'محاضرة جديدة'}</h2><label for="f1">${S.role==='staff'?'عنوان الموعد':'اسم المادة'}</label><input id="f1" placeholder="مثال: هندسة البرمجيات"><label for="f2">اليوم</label><select id="f2">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select><div class="two"><div><label for="f3">البداية</label><input id="f3" type="time" value="08:00"></div><div><label for="f4">النهاية</label><input id="f4" type="time" value="09:30"></div></div><label for="f5">القاعة / المختبر</label><input id="f5" placeholder="مثال: مبنى B · قاعة 204">${btns('saveClass()','حفظ')}`)}
+function saveClass(){if(!v('f1'))return;(S.role==='staff'?S.staffSched:S.sched).push({id:uid(),day:+v('f2'),s:v('f3'),e:v('f4'),title:v('f1'),room:v('f5')});persist();closeSh();render()}
+function addTask(){openSh(`<h2 style="margin-top:0">مهمة جديدة</h2><label for="f1">العنوان</label><input id="f1" placeholder="مثال: مراجعة الفصل الرابع">${S.role==='staff'?'<label for="f2">الأولوية</label><select id="f2"><option>عادية</option><option>عالية</option></select>':'<label for="f2">المادة</label><select id="f2">'+opt(COURSES)+'</select>'}<label for="f3">موعد التسليم</label><input id="f3" type="date">${btns('saveTask()','حفظ')}`)}
+function saveTask(){if(!v('f1'))return;if(S.role==='staff')S.staffTasks.push({id:uid(),title:v('f1'),pr:v('f2'),due:v('f3'),done:false});else S.tasks.push({id:uid(),title:v('f1'),course:v('f2'),due:v('f3'),done:false});persist();closeSh();render()}
+function addOpp(sg){
+  const isClub=S.role==='club';
+  openSh(`<h2 style="margin-top:0">${isClub?'نشر فعالية للنادي':sg?'اقتراح فعالية':'نشر فرصة'}</h2><label for="f1">عنوان الفعالية / الفرصة</label><input id="f1" placeholder="مثال: هاكاثون البرمجة الجامعي"><label for="f2">التصنيف</label><select id="f2">${opt(isClub?['نادي طلابي']:KINDS)}</select><label for="f5">الجهة المنظمة</label>${isClub?`<select id="f5">${opt(CLUBS)}</select>`:`<input id="f5" placeholder="مثال: النادي العلمي أو عمادة شؤون الطلاب">`}<div class="two"><div><label for="f3">التاريخ</label><input id="f3" type="date"></div><div><label for="f4">المكان</label><input id="f4" placeholder="مثال: القاعة الكبرى"></div></div>${btns(`saveOpp(${sg})`,sg?'إرسال للاعتماد':'نشر مباشرة')}`);
+}
+function saveOpp(sg){
+  if(!v('f1')||!v('f3'))return;
+  const o={id:uid(),kind:v('f2'),org:v('f5')||(S.role==='club'?WHO.club:'الجامعة'),title:v('f1'),date:v('f3'),place:v('f4')||'الحرم الجامعي'};
+  if(sg){S.sugg.push(o);persist();openSh(`<h2 style="margin-top:0">وصل الطلب للاعتماد</h2><p class="m">بدّل في الأعلى إلى تبويب «إدارة» لتري كيف يظهر الطلب للإدارة لاعتماده ونشره للطلاب.</p><button class="btn" onclick="closeSh()">تم</button>`);return}
+  S.opps.push(o);persist();closeSh();render();
+}
+function addAssign(){openSh(`<h2 style="margin-top:0">إرسال تكليف للشعبة</h2><label for="f2">المادة</label><select id="f2">${opt(COURSES)}</select><label for="f1">عنوان التكليف</label><input id="f1" placeholder="مثال: تسليم التقرير العملي"><label for="f3">موعد التسليم</label><input id="f3" type="date">${btns('saveAssign()','إرسال للطلاب')}`)}
+function saveAssign(){if(!v('f1'))return;S.assigned.push({id:uid(),course:v('f2'),title:v('f1'),due:v('f3'),by:WHO.staff});persist();closeSh();render()}
+function addAnn(){openSh(`<h2 style="margin-top:0">إعلان جديد</h2><label for="f1">نص الإعلان</label><input id="f1" placeholder="اكتب الإعلان هنا..."><label for="f2">الموجّه إلى</label><select id="f2">${opt(S.role==='staff'?['الكل',...COURSES]:['الكل'])}</select>${btns('saveAnn()','نشر')}`)}
+function saveAnn(){if(!v('f1'))return;S.ann.push({id:uid(),from:WHO[S.role],course:v('f2'),title:v('f1')});persist();closeSh();render()}
+
+(async function init(){
+  try{
+    const res=await fetch('/api/state');
+    S=await res.json();
+    syncStatus='جاهز للعرض · محفوظ';
+  }catch(e){
+    syncStatus='تعذّر تحميل البيانات من الخادم';
+  }
+  render();
+})();
+</script>
+</body>
+</html>
